@@ -939,7 +939,7 @@ export default function Page() {
     >
       <img
         src="/Maidaan-logo-colored.jpg"
-        alt="Maidan"
+        alt="Maidaan"
         className="h-9 w-28 object-contain"
       />
     </Link>

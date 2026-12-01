@@ -82,7 +82,7 @@ export default function DownloadGroundReport({ groundId }) {
             ? `Year-${year}`
             : `${year}-${String(month).padStart(2, '0')}`
 
-      link.download = `Maidan-${reportName}-Ground-Report-${groundId}.pdf`
+      link.download = `Maidaan-${reportName}-Ground-Report-${groundId}.pdf`
 
       document.body.appendChild(link)
       link.click()

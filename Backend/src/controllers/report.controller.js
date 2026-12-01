@@ -163,7 +163,7 @@ const drawHeader = (doc, periodLabel, ground) => {
   doc.fillColor(COLORS.white)
     .font('Helvetica-Bold')
     .fontSize(24)
-    .text('MAIDAN', 40, 25, {
+    .text('MAIDAAN', 40, 25, {
       lineBreak: false,
     })
 
