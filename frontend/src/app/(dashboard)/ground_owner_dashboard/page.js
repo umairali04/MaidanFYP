@@ -7,6 +7,7 @@ import SettingsPage from "./components/SettingsPage";
 import BookingsPage from "./components/BookingsPage";
 import Link from 'next/link'
 import GroundAnalytics from "./components/OwnerGroundAnalytics"
+import DownloadGroundReport from './components/DownloadGroundReport'
 
 // ---------------- ICON ----------------
 const Plus = () => <span className="font-bold text-lg">+</span>
@@ -232,20 +233,25 @@ function MyGrounds({ onEdit, onAnalytics }) {
                   {ground.isActive ? 'Active' : 'Inactive'}
                 </span>
 
-                <button
-                  onClick={() => onAnalytics(ground.id)}
-                  className="px-4 py-2 rounded-lg bg-black hover:bg-gray-800 text-white text-xs font-black transition-colors whitespace-nowrap"
-                >
-                  📊 Analytics
-                </button>
+                <DownloadGroundReport groundId={ground.id} />
 
-                {/* Edit button */}
-                <button
-                  onClick={() => onEdit(ground.id)}
-                  className="flex-shrink-0 px-4 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-white text-xs font-black transition-colors whitespace-nowrap"
-                >
-                  ✏️ Edit
-                </button>
+                <div className="flex flex-col gap-2">
+
+                  <button
+                    onClick={() => onAnalytics(ground.id)}
+                    className="px-4 py-2 rounded-lg bg-black hover:bg-gray-800 text-white text-xs font-black transition-colors whitespace-nowrap"
+                  >
+                    📊 Analytics
+                  </button>
+
+                  {/* Edit button */}
+                  <button
+                    onClick={() => onEdit(ground.id)}
+                    className="flex-shrink-0 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black transition-colors whitespace-nowrap"
+                  >
+                    ✏️ Edit
+                  </button>
+                </div>
               </div>
             )
           })}

@@ -12,6 +12,7 @@ import {
 
 import { verifyToken } from "../middleware/auth.middleware.js"
 import { isAdmin } from "../middleware/isAdmin.middleware.js"
+import { downloadAdminGroundReport } from '../controllers/report.controller.js'
 
 const router = express.Router()
 
@@ -40,5 +41,7 @@ router.get('/payments', verifyToken, isAdmin, getAllPayments)
 router.get('/disputes', verifyToken, isAdmin, getAllDisputes)
 
 router.put('/disputes/:id', verifyToken, isAdmin, updateDisputeStatus)
+
+router.get('/grounds/:groundId/report', verifyToken,isAdmin,downloadAdminGroundReport)
 
 export default router

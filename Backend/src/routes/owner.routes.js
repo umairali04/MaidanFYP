@@ -10,6 +10,7 @@ import {
   updateOwnerProfile,
   updateOwnerPassword,
 } from '../controllers/owner.controller.js'
+import { downloadOwnerGroundReport } from '../controllers/report.controller.js'
 
 import {
   getOwnerBookings,
@@ -34,5 +35,7 @@ router.patch("/bookings/:id/status",verifyToken, updateBookingStatus);
 router.get('/profile', verifyToken, getOwnerProfile)
 router.put('/profile', verifyToken, upload.single('image'),updateOwnerProfile)
 router.put('/profile/password', verifyToken, updateOwnerPassword)
+
+router.get('/grounds/:groundId/report', verifyToken, downloadOwnerGroundReport)
 
 export default router
