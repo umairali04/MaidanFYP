@@ -1032,10 +1032,16 @@ function UsersSection() {
 // GROUNDS
 // ============================================================
 
+
 function GroundsSection() {
   const [grounds, setGrounds] = useState([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState("")
+
+  // Report states
+  const [reportOptions, setReportOptions] = useState({})
+  const [reportLoadingId, setReportLoadingId] = useState(null)
+  const [reportError, setReportError] = useState("")
 
   useEffect(() => {
     fetch(`${BASE_URL}/api/admin/grounds`, {
@@ -1046,6 +1052,9 @@ function GroundsSection() {
         if (data.success) {
           setGrounds(data.grounds || [])
         }
+      })
+      .catch((error) => {
+        console.error("Failed to fetch grounds:", error)
       })
       .finally(() => setLoading(false))
   }, [])
@@ -1062,6 +1071,116 @@ function GroundsSection() {
         ?.toLowerCase()
         .includes(search.toLowerCase())
   )
+
+  // Get selected report options for a ground
+  const getReportOption = (groundId) => {
+    const now = new Date()
+
+    return reportOptions[groundId] || {
+      type: "overall",
+      year: String(now.getFullYear()),
+      month: String(now.getMonth() + 1),
+    }
+  }
+
+  // Update report selection
+  const updateReportOption = (groundId, field, value) => {
+    setReportOptions((previous) => ({
+      ...previous,
+      [groundId]: {
+        ...getReportOption(groundId),
+        [field]: value,
+      },
+    }))
+  }
+
+  // Download ground performance PDF
+  const downloadReport = async (ground) => {
+    try {
+      setReportError("")
+      setReportLoadingId(ground.id)
+
+      const option = getReportOption(ground.id)
+
+      const params = new URLSearchParams()
+
+      if (option.type === "year") {
+        params.set("year", option.year)
+      }
+
+      if (option.type === "month") {
+        params.set("month", option.month)
+        params.set("year", option.year)
+      }
+
+      const query = params.toString()
+
+      const url =
+        `${BASE_URL}/api/admin/grounds/${ground.id}/report` +
+        (query ? `?${query}` : "")
+
+      const response = await fetch(url, {
+        method: "GET",
+        headers: authHeaders(),
+      })
+
+      if (!response.ok) {
+        let message = "Failed to generate ground report."
+
+        try {
+          const errorData = await response.json()
+          message = errorData.message || message
+        } catch {
+          // Keep default error message
+        }
+
+        throw new Error(message)
+      }
+
+      const blob = await response.blob()
+
+      const downloadUrl = window.URL.createObjectURL(blob)
+
+      const link = document.createElement("a")
+      link.href = downloadUrl
+      link.download =
+        `Maidan-Ground-Report-${ground.id}.pdf`
+
+      document.body.appendChild(link)
+      link.click()
+      link.remove()
+
+      window.URL.revokeObjectURL(downloadUrl)
+
+    } catch (error) {
+      console.error("Report download error:", error)
+      setReportError(error.message || "Unable to download report.")
+    } finally {
+      setReportLoadingId(null)
+    }
+  }
+
+  const currentYear = new Date().getFullYear()
+
+  const years = Array.from(
+    { length: currentYear - 2019 + 1 },
+    (_, index) => String(currentYear - index)
+  )
+
+  const months = [
+    { value: "1", label: "January" },
+    { value: "2", label: "February" },
+    { value: "3", label: "March" },
+    { value: "4", label: "April" },
+    { value: "5", label: "May" },
+    { value: "6", label: "June" },
+    { value: "7", label: "July" },
+    { value: "8", label: "August" },
+    { value: "9", label: "September" },
+    { value: "10", label: "October" },
+    { value: "11", label: "November" },
+    { value: "12", label: "December" },
+  ]
 
   return (
     <div>
@@ -1107,12 +1226,18 @@ function GroundsSection() {
         />
       </div>
 
+      {reportError && (
+        <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+          {reportError}
+        </div>
+      )}
+
       <Panel className="overflow-hidden">
         {loading ? (
           <LoadingRows />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[800px] border-collapse text-left">
+            <table className="w-full min-w-[1100px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-slate-100 bg-slate-50/70">
                   {[
@@ -1122,6 +1247,7 @@ function GroundsSection() {
                     "City",
                     "Price/hr",
                     "Status",
+                    "Performance Report",
                   ].map((heading) => (
                     <th
                       key={heading}
@@ -1134,42 +1260,202 @@ function GroundsSection() {
               </thead>
 
               <tbody className="divide-y divide-slate-100">
-                {filtered.map((ground) => (
-                  
-                  <TableRow key={ground.id}>
-                    <TableCell className="font-bold text-slate-800">
-                      {ground.name || "—"}
-                    </TableCell>
+                {filtered.map((ground) => {
+                  const option = getReportOption(ground.id)
+                  const isDownloading =
+                    reportLoadingId === ground.id
 
-                    <TableCell>
-                      {ground.owner?.name || "—"}
-                    </TableCell>
+                  return (
+                    <TableRow key={ground.id}>
+                      <TableCell className="font-bold text-slate-800">
+                        {ground.name || "—"}
+                      </TableCell>
 
-                    <TableCell>
-                      {ground.sportType || "—"}
-                    </TableCell>
+                      <TableCell>
+                        {ground.owner?.name || "—"}
+                      </TableCell>
 
-                    <TableCell className="text-slate-400">
-                      {ground.city || "—"}
-                    </TableCell>
+                      <TableCell>
+                        {ground.sportType || "—"}
+                      </TableCell>
 
-                    <TableCell className="font-bold text-emerald-600">
-                      Rs {ground.pricePerHour ?? 0}
-                    </TableCell>
+                      <TableCell className="text-slate-400">
+                        {ground.city || "—"}
+                      </TableCell>
 
-                    <TableCell>
-                      <StatusBadge
-                        status={ground.isActive ? "ACTIVE" : "INACTIVE"}
-                      />
-                    </TableCell>
-                  </TableRow>
+                      <TableCell className="font-bold text-emerald-600">
+                        Rs {ground.pricePerHour ?? 0}
+                      </TableCell>
 
-                ))}
+                      <TableCell>
+                        <StatusBadge
+                          status={
+                            ground.isActive
+                              ? "ACTIVE"
+                              : "INACTIVE"
+                          }
+                        />
+                      </TableCell>
+
+                      <TableCell>
+                        <div className="flex min-w-[230px] flex-col gap-2">
+
+                          {/* Report period */}
+                          <select
+                            value={option.type}
+                            onChange={(event) =>
+                              updateReportOption(
+                                ground.id,
+                                "type",
+                                event.target.value
+                              )
+                            }
+                            className="
+                              h-9
+                              w-full
+                              rounded-lg
+                              border
+                              border-slate-200
+                              bg-white
+                              px-3
+                              text-xs
+                              font-medium
+                              text-slate-700
+                              outline-none
+                              focus:border-emerald-400
+                            "
+                          >
+                            <option value="overall">
+                              Overall Report
+                            </option>
+
+                            <option value="year">
+                              Year-wise Report
+                            </option>
+
+                            <option value="month">
+                              Month-wise Report
+                            </option>
+                          </select>
+
+                          {/* Year selection */}
+                          {(option.type === "year" ||
+                            option.type === "month") && (
+                            <select
+                              value={option.year}
+                              onChange={(event) =>
+                                updateReportOption(
+                                  ground.id,
+                                  "year",
+                                  event.target.value
+                                )
+                              }
+                              className="
+                                h-9
+                                w-full
+                                rounded-lg
+                                border
+                                border-slate-200
+                                bg-white
+                                px-3
+                                text-xs
+                                text-slate-700
+                                outline-none
+                                focus:border-emerald-400
+                              "
+                            >
+                              {years.map((year) => (
+                                <option key={year} value={year}>
+                                  {year}
+                                </option>
+                              ))}
+                            </select>
+                          )}
+
+                          {/* Month selection */}
+                          {option.type === "month" && (
+                            <select
+                              value={option.month}
+                              onChange={(event) =>
+                                updateReportOption(
+                                  ground.id,
+                                  "month",
+                                  event.target.value
+                                )
+                              }
+                              className="
+                                h-9
+                                w-full
+                                rounded-lg
+                                border
+                                border-slate-200
+                                bg-white
+                                px-3
+                                text-xs
+                                text-slate-700
+                                outline-none
+                                focus:border-emerald-400
+                              "
+                            >
+                              {months.map((month) => (
+                                <option
+                                  key={month.value}
+                                  value={month.value}
+                                >
+                                  {month.label}
+                                </option>
+                              ))}
+                            </select>
+                          )}
+
+                          {/* Download button */}
+                          <button
+                            type="button"
+                            onClick={() =>
+                              downloadReport(ground)
+                            }
+                            disabled={isDownloading}
+                            className="
+                              flex
+                              h-9
+                              w-full
+                              items-center
+                              justify-center
+                              gap-2
+                              rounded-lg
+                              bg-emerald-600
+                              px-3
+                              text-xs
+                              font-bold
+                              text-white
+                              transition
+                              hover:bg-emerald-700
+                              disabled:cursor-not-allowed
+                              disabled:opacity-60
+                            "
+                          >
+                            {isDownloading ? (
+                              <>
+                                <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                                Generating...
+                              </>
+                            ) : (
+                              <>
+                                <span>↓</span>
+                                Download PDF Report
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  )
+                })}
 
                 {filtered.length === 0 && (
                   <tr>
                     <td
-                      colSpan={6}
+                      colSpan={7}
                       className="px-5 py-12 text-center text-sm text-slate-400"
                     >
                       No grounds found
@@ -1184,6 +1470,7 @@ function GroundsSection() {
     </div>
   )
 }
+
 
 // ============================================================
 // BOOKINGS
