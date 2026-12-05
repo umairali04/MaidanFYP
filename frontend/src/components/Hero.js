@@ -11,7 +11,7 @@ export default function Hero() {
     "/images/background/bg_4.jpg",
     "/images/background/bg_11.jpg",
     "/images/background/bg_5.jpg",
-    "/images/grounds/badminton.jpeg",
+    "/images/grounds/badminton.jpg",
     "/images/grounds/squash.webp",
   ]
 

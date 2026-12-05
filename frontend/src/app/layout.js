@@ -12,14 +12,6 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata = {
-  title: "Maidaan",
-  icons: {
-    icon: "/favv_1",
-    apple: "/favv_1",
-  },
-};
-
 export default function RootLayout({ children }) {
   return (
     <html
