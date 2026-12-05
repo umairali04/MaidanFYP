@@ -8,7 +8,7 @@ export default function PopularGrounds() {
     { img: "/images/futsal.avif",  alt: "Futsal Court",   label: "Futsal Court",   sub: "FIFA turf • Indoor",    sport: "FOOTBALL"  },
     { img: "/images/cricket.avif", alt: "Cricket Ground", label: "Cricket Ground", sub: "Full size • Outdoor",   sport: "CRICKET"   },
     { img: "/images/padel.avif",   alt: "Padel Court",    label: "Padel Court",    sub: "Modern glass court",    sport: "TENNIS"    },
-    { img: "/images/tennis.jpeg",  alt: "Tennis Court",   label: "Tennis Court",   sub: "Hard court",            sport: "BADMINTON" },
+    { img: "/images/tennis.webp",  alt: "Tennis Court",   label: "Tennis Court",   sub: "Hard court",            sport: "BADMINTON" },
   ]
 
   return (

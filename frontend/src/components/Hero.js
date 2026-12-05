@@ -6,12 +6,12 @@ export default function Hero() {
   const router = useRouter()
 
   const heroImages = [
-    "/images/background/bg_1.jpg",
-    "/images/background/bg_2.jpg",
-    "/images/background/bg_4.jpg",
-    "/images/background/bg_11.jpg",
-    "/images/background/bg_5.jpg",
-    "/images/grounds/badminton.jpg",
+    "/images/background/bg_1.webp",
+    "/images/background/bg_2.webp",
+    "/images/background/bg_4.webp",
+    "/images/background/bg_11.webp",
+    "/images/background/bg_5.webp",
+    "/images/grounds/badminton.webp",
     "/images/grounds/squash.webp",
   ]
 

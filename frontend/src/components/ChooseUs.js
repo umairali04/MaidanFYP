@@ -25,7 +25,7 @@ export default function ChooseUs() {
   return (
     <section
       className="relative py-20 px-5 bg-cover bg-center bg-fixed text-center"
-      style={{ backgroundImage: "/images/stadium_img.jpg" }}
+      style={{ backgroundImage: "/images/stadium_img.webp" }}
     >
       {/* Overlay */}
       <div className="absolute inset-0 bg-white/80" />
