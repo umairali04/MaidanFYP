@@ -6,12 +6,13 @@ export default function Hero() {
   const router = useRouter()
 
   const heroImages = [
-    "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=1600&q=80",
-    "https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=1600&q=80",
-    "https://images.unsplash.com/photo-1517649763962-0c623066013b?w=1600&q=80",
-    "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1600&q=80",
-    "https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?w=1600&q=80",
-    "https://images.unsplash.com/photo-1505250469679-203ad9ced0cb?w=1600&q=80",
+    "/images/background/bg_1.jpg",
+    "/images/background/bg_2.jpg",
+    "/images/background/bg_4.jpg",
+    "/images/background/bg_11.jpg",
+    "/images/background/bg_5.jpg",
+    "/images/grounds/badminton.jpeg",
+    "/images/grounds/squash.webp",
   ]
 
   const [currentImage, setCurrentImage] = useState(0)
