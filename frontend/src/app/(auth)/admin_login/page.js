@@ -56,7 +56,7 @@ export default function AdminLogin() {
           style={{ height: "80vh" }}
         >
           <img
-            src="/images/background/bg_3.jpg"
+            src="/images/background/bg_3.webp"
             alt="Sports"
             className="h-full w-full object-cover"
           />
@@ -167,7 +167,7 @@ export default function AdminLogin() {
                 disabled={loading}
                 className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-green-600 py-4 text-sm font-extrabold uppercase tracking-[0.18em] text-white shadow-lg shadow-green-200 transition hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {loading ? "Authenticating..." : "Login →"}
+                {loading ? "Authenticating..." : "Login"}
               </button>
 
             </form>

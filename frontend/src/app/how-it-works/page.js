@@ -190,7 +190,6 @@ export default function HowItWorksPage() {
                 "
               >
                 Find a Ground
-                <span className="ml-2">→</span>
               </Link>
 
               <Link
@@ -554,7 +553,6 @@ export default function HowItWorksPage() {
                   "
                 >
                   Get Started
-                  <span className="ml-2">→</span>
                 </Link>
 
               </div>
@@ -639,7 +637,6 @@ export default function HowItWorksPage() {
             "
           >
             Explore Grounds
-            <span className="ml-2">→</span>
           </Link>
 
         </div>

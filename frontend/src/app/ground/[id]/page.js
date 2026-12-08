@@ -1166,7 +1166,7 @@ async function handlePayment() {
                 >
                   {booking
                     ? "Creating Booking..."
-                    : "Confirm Booking →"}
+                    : "Confirm Booking"}
                 </button>
 
               </div>

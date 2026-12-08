@@ -122,7 +122,7 @@ export default function SportsPage() {
                       ))}
                     </div>
                     <span className="text-[#00cc6a] text-sm font-bold group-hover:gap-2 flex items-center gap-1 transition-all">
-                      Explore <span className="group-hover:translate-x-1 transition-transform inline-block">→</span>
+                      Explore
                     </span>
                   </div>
                 </div>

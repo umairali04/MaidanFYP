@@ -1441,7 +1441,6 @@ function GroundsSection() {
                               </>
                             ) : (
                               <>
-                                <span>↓</span>
                                 Download PDF Report
                               </>
                             )}

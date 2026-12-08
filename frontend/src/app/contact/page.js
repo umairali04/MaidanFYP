@@ -159,7 +159,6 @@ export default function Contact() {
 
             <a href="mailto:contact@maidan.com" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-emerald-600/20 transition-all hover:-translate-y-0.5 hover:bg-emerald-700">
               Book a Meeting
-              <span>→</span>
             </a>
           </div>
         </div>
@@ -275,7 +274,7 @@ export default function Contact() {
                 </div>
 
                 <button type="submit" disabled={!captchaDone || loading || !recaptchaSiteKey} className={captchaDone && !loading && recaptchaSiteKey ? "flex h-12 w-full items-center justify-center rounded-xl text-sm font-extrabold transition-all bg-emerald-600 text-white shadow-lg shadow-emerald-600/20 hover:-translate-y-0.5 hover:bg-emerald-700" : "flex h-12 w-full cursor-not-allowed items-center justify-center rounded-xl bg-slate-200 text-sm font-extrabold text-slate-400"}>
-                  {loading ? "Sending..." : "Get Started →"}
+                  {loading ? "Sending..." : "Get Started"}
                 </button>
 
                 <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50 p-4">

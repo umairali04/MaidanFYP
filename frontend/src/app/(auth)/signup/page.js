@@ -115,7 +115,7 @@ export default function SignupPage() {
       {/* LEFT SIDE - IMAGE */}
       <div className="h-56 md:h-auto md:min-h-[700px]">
         <img
-          src="/images/background/bg_3.jpg"
+          src="/images/background/bg_3.webp"
           alt="Sports"
           className="h-full w-full object-cover"
         />

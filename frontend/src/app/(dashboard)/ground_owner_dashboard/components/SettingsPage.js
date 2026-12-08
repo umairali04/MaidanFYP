@@ -747,9 +747,6 @@ export default function SettingsPage() {
                     ) : (
                       <>
                         Save Changes
-                        <span className="ml-2">
-                          →
-                        </span>
                       </>
                     )}
                   </button>
@@ -915,9 +912,6 @@ export default function SettingsPage() {
                 ) : (
                   <>
                     Update Password
-                    <span className="ml-2">
-                      →
-                    </span>
                   </>
                 )}
               </button>

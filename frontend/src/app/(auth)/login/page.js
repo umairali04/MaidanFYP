@@ -80,7 +80,7 @@ export default function LoginPage() {
   style={{ height: '80vh' }}
 >
   <img
-    src="/images/background/bg_3.jpg"
+    src="/images/background/bg_3.webp"
     alt="Sports"
     className="h-full w-full object-cover"
   />
