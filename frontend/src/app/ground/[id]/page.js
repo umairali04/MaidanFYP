@@ -926,7 +926,7 @@ async function handlePayment() {
                   GROUND ANALYTICS
               ===================================================== */}
 
-              <GroundAnalytics groundId={ground.id} />
+              {/* <GroundAnalytics groundId={ground.id} /> */}
 
               {/* REVIEWS */}
               {ground.reviews?.length > 0 && (

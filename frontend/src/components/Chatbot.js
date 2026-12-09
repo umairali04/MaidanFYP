@@ -10,7 +10,7 @@ export default function Chatbot() {
   const [showHistory, setShowHistory] = useState(false);
   const [showTooltip, setShowTooltip] = useState(false);
   const [messages, setMessages] = useState([
-    { role: "assistant", content: "👋 Hi! I'm Maidan Assistant. I can help you find grounds, book slots, or answer any questions. How can I help you today?", feedback: null },
+    { role: "assistant", content: "👋 Hi! I'm Maidaan Assistant. I can help you find grounds, book slots, or answer any questions. How can I help you today?", feedback: null },
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -71,7 +71,7 @@ export default function Chatbot() {
       const data = await res.json();
       const formatted = data.messages.map((m) => ({ role: m.role, content: m.content, feedback: null }));
       setMessages([
-        { role: "assistant", content: "👋 Hi! I'm Maidan Assistant. How can I help you today?", feedback: null },
+        { role: "assistant", content: "👋 Hi! I'm Maidaan Assistant. How can I help you today?", feedback: null },
         ...formatted,
       ]);
       setCurrentSessionId(sessionId);
@@ -104,7 +104,7 @@ export default function Chatbot() {
 
   const startNewChat = () => {
     setCurrentSessionId(null);
-    setMessages([{ role: "assistant", content: "👋 Hi! I'm Maidan Assistant. How can I help you today?", feedback: null }]);
+    setMessages([{ role: "assistant", content: "👋 Hi! I'm Maidaan Assistant. How can I help you today?", feedback: null }]);
     setShowHistory(false);
   };
 
@@ -228,7 +228,7 @@ export default function Chatbot() {
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
               <div style={{ width: "38px", height: "38px", borderRadius: "50%", background: "rgba(255,255,255,0.2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "18px", border: "2px solid rgba(255,255,255,0.3)", flexShrink: 0 }}>🏟️</div>
               <div>
-                <div style={{ fontWeight: "700", fontSize: "14px" }}>Maidan Assistant</div>
+                <div style={{ fontWeight: "700", fontSize: "14px" }}>Maidaan Assistant</div>
                 <div style={{ fontSize: "11px", opacity: 0.85, display: "flex", alignItems: "center", gap: "4px" }}>
                   <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#4ade80", display: "inline-block" }} />
                   Online • Sports Ground Helper

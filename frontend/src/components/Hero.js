@@ -32,7 +32,7 @@ export default function Hero() {
           <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 3" />
         </svg>
       ),
-      label: '500+ Grounds',
+      label: '18+ Grounds',
     },
     {
       icon: (
@@ -41,7 +41,7 @@ export default function Hero() {
           <circle cx="12" cy="9" r="2.5" />
         </svg>
       ),
-      label: '50+ Cities',
+      label: '10+ Cities',
     },
     {
       icon: (
@@ -51,7 +51,7 @@ export default function Hero() {
           <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
         </svg>
       ),
-      label: '10K+ Users',
+      label: '1K+ Users',
     },
   ]
 
